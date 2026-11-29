@@ -1,6 +1,6 @@
 # Agent Crew plugin template
 
-A starting point for an Agent Crew plugin: TypeScript, Ant Design, styled-components with typed theme tokens, ESLint, `node:test` and CI.
+A starting point for an Agent Crew plugin: TypeScript, Agent Crew's shared components, Ant Design, styled-components with typed theme tokens, ESLint, `node:test` and CI.
 
 ## Start a new plugin
 
@@ -42,8 +42,16 @@ src/server.testutil.ts fake plugin context for tests
 tools/lint/            ESLint, separate because typescript-eslint needs TypeScript 6
 ```
 
-## Styling
+## Components and styling
 
-Use Ant Design components, and styled-components for layout, with values from `theme.token`. Inline `style` is a lint error. The app provides `react`, `antd` and `styled-components` when the plugin runs, so they are not bundled into `web.js`.
+Use the shared components of [`@comobytes/agent-crew-ui`](https://www.npmjs.com/package/@comobytes/agent-crew-ui) first. It is already installed, and its README on npm lists them. Import by subpath:
+
+```tsx
+import { PageHeader } from '@comobytes/agent-crew-ui/PageHeader';
+```
+
+Do not add `UIProvider`: Agent Crew themes the tab, so the components follow the user's theme. Check both dark and light. If a component you need is missing and other plugins could use it too, consider adding it to the library instead of this plugin.
+
+Use Ant Design directly for what the library does not cover, and styled-components for layout, with values from `theme.token`. Inline `style` is a lint error. The app provides `react`, `antd` and `styled-components` when the plugin runs, so they are not bundled into `web.js`; the library components you import are.
 
 See the [SDK](https://www.npmjs.com/package/@comobytes/agent-crew-sdk) for the manifest, sign-in, agent tools and starting tasks. Lint rules in `tools/lint/` do not update by themselves.
