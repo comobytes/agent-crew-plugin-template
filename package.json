@@ -1,0 +1,28 @@
+{
+  "name": "agent-crew-plugin-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent Crew plugin",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build": "agent-crew-plugin build .",
+    "watch": "agent-crew-plugin build . --watch",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "tools/lint/node_modules/.bin/eslint -c tools/lint/eslint.config.js src scripts",
+    "lint:fix": "npm run lint -- --fix",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "postinstall": "npm --prefix tools/lint ci"
+  },
+  "devDependencies": {
+    "@comobytes/agent-crew-sdk": "0.1.4",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.3",
+    "antd": "^6.7.2",
+    "react": "^19.3.1",
+    "styled-components": "^6.7.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

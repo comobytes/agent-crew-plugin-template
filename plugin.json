@@ -1,0 +1,12 @@
+{
+  "id": "example",
+  "name": "Example",
+  "version": "0.1.0",
+  "description": "Example plugin",
+  "server": "server.mjs",
+  "web": "web.js",
+  "tab": { "title": "Example", "icon": "tool" },
+  "settings": [
+    { "key": "greeting", "label": "Greeting", "type": "string", "default": "Hello", "description": "Example setting: the host renders this form and stores the value." }
+  ]
+}
